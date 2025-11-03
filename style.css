@@ -1,0 +1,498 @@
+
+/* Definição das variáveis globais do site (cores e fonte principal) */
+:root {
+    --primary: #ff3e4e;    /* cor primária (botões, destaques) */
+    --success: #22c55e;    /* cor secundária / sucesso */
+    --dark: #0a0c0e;       /* cor escura do texto / fundo */
+    --light: #f8f9fa;      /* cor clara de fundo */
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+    --gradient-dark: linear-gradient(180deg, rgba(10,12,14,0.55), rgba(10,12,14,0.35));
+}
+
+
+/* Reset básico do CSS e configurações gerais */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+/* Estilo do corpo da página com fundo gradiente e imagem */
+body {
+    font-family: var(--font-main);
+    color: #fff;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.8)),
+                url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&w=1600') center/cover fixed;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+
+/* Estilo do cabeçalho principal com efeito de vidro fosco */
+.hero-header {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #ff3e4e, #ff8f71);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 2px 2px 20px rgba(255, 62, 78, 0.3);
+}
+
+.hero-header .subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+/* Container do contador regressivo */
+.timer-container {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 28px auto;
+    padding: 18px;
+    max-width: 760px;
+    background: linear-gradient(180deg, rgba(10,12,14,0.55), rgba(10,12,14,0.35));
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px) saturate(120%);
+}
+
+.timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.time-box {
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    position: relative;
+    font-weight: 800;
+    font-size: 34px;
+    color: #fff;
+    text-shadow: 0 6px 30px rgba(255,62,78,0.12);
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6), 
+                inset 0 -6px 12px rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,62,78,0.12);
+    transition: all 0.28s ease;
+}
+
+.time-box::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        rgba(255,62,78,0.18),
+        rgba(255,196,0,0.12),
+        rgba(0,199,255,0.06),
+        rgba(255,62,78,0.12)
+    );
+    filter: blur(10px);
+    opacity: 0.28;
+    z-index: -1;
+    animation: ringSpin 9s linear infinite;
+}
+
+.time-box:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 18px 46px rgba(2,6,23,0.75);
+}
+
+.time-box.updated {
+    animation: tick 0.5s ease;
+}
+
+.label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+}
+
+.sep {
+    font-size: 40px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    margin-top: 30px;
+    text-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    animation: colonPulse 1.2s infinite ease-in-out;
+}
+
+
+/* Animações para diversos elementos da página */
+@keyframes ringSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes colonPulse {
+    0%   { transform: scale(1); opacity: 0.85; }
+    50%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.85; }
+}
+
+@keyframes tick {
+    0%   { transform: translateY(0); }
+    40%  { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+.end-message {
+    color: #fff;
+    font-size: 32px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(255,62,78,0.3);
+    animation: bannerIn 0.7s ease both;
+}
+
+
+/* Seção do calendário com estilo de cartão */
+.calendar-section {
+    max-width: 300px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.calendar-container {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.calendar-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), #ff8f71);
+}
+
+.calendar-month {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.calendar-month .month {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    display: block;
+}
+
+.calendar-month .year {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 4px;
+    display: block;
+}
+
+.calendar-date {
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calendar-date .date {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), #ff8f71);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: block;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.calendar-date .day {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.calendar-icon {
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.calendar-icon svg {
+    width: 32px;
+    height: 32px;
+    opacity: 0.7;
+}
+
+
+.calendar-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.calendar-container:hover .date {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+
+/* Seção do formulário de contato */
+#contato {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#contato h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(255, 62, 78, 0.3);
+}
+
+#formulario-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#formulario-contato input,
+#formulario-contato textarea {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#formulario-contato input:focus,
+#formulario-contato textarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 62, 78, 0.5);
+    box-shadow: 0 0 0 3px rgba(255, 62, 78, 0.2);
+}
+
+#formulario-contato button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#formulario-contato button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 62, 78, 0.3);
+}
+
+#formulario-contato button:active {
+    transform: translateY(0);
+}
+
+#formulario-contato button.loading {
+    background: #666;
+    pointer-events: none;
+}
+
+#formulario-contato button.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+/* Mensagem de sucesso após envio do formulário */
+.success-message {
+    background: rgba(34, 197, 94, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    animation: slideIn 0.5s ease;
+}
+
+.success-icon {
+    font-size: 28px;
+    animation: bounce 0.6s ease-in-out;
+}
+
+.success-text h3 {
+    margin: 0 0 4px 0;
+    color: #22c55e;
+    font-size: 18px;
+}
+
+.success-text p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+
+@keyframes spin {
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bannerIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Ajustes para telas menores (tablets e celulares) */
+@media (max-width: 720px) {
+    .hero-header {
+        padding: 30px 15px;
+    }
+
+    .hero-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-header .subtitle {
+        font-size: 1rem;
+    }
+
+    .calendar-section {
+        padding: 10px;
+    }
+
+    .calendar-container {
+        padding: 20px;
+    }
+
+    .calendar-month .month {
+        font-size: 1.3rem;
+    }
+
+    .calendar-date .date {
+        font-size: 3rem;
+    }
+
+    .timer-container {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .time-box {
+        width: 72px;
+        height: 72px;
+        font-size: 24px;
+    }
+
+    .sep {
+        font-size: 24px;
+        margin-top: 20px;
+    }
+
+    #contato {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    #contato h1 {
+        font-size: 24px;
+    }
+
+    .success-message {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .time-box {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+
+    .label {
+        font-size: 10px;
+    }
+
+    #formulario-contato button {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
